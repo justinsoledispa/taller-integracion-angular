@@ -1,0 +1,18 @@
+<section class="form-page">
+  <form class="card form-card" (ngSubmit)="guardar()">
+    <span class="eyebrow">Añade un recuerdo</span>
+    <h1>Nueva foto</h1>
+    <label for="titulo">Título</label>
+    <input id="titulo" class="form-control" type="text" name="titulo" [(ngModel)]="titulo" maxlength="100" required />
+    <label for="ruta">URL de la imagen</label>
+    <input id="ruta" class="form-control" type="url" name="ruta" [(ngModel)]="ruta" placeholder="https://…" required />
+    <label for="descripcion">Descripción <span class="optional">Opcional</span></label>
+    <textarea id="descripcion" class="form-control" name="descripcion" [(ngModel)]="descripcion" rows="3"></textarea>
+    <label for="calificacion">Calificación <span class="optional">{{ calificacion }} / 5</span></label>
+    <input id="calificacion" class="form-range" type="range" name="calificacion" [(ngModel)]="calificacion" min="0" max="5" step="0.1" />
+    <label for="etiquetas">Etiquetas <span class="optional">Separadas por coma</span></label>
+    <input id="etiquetas" class="form-control" type="text" name="etiquetas" [(ngModel)]="etiquetas" placeholder="viaje, playa, verano" />
+    @if (error()) { <p class="alert alert-danger" role="alert">{{ error() }}</p> }
+    <button class="btn btn-primary" type="submit" [disabled]="cargando()">{{ cargando() ? 'Guardando…' : 'Guardar foto' }}</button>
+  </form>
+</section>

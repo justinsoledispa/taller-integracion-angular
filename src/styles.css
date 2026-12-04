@@ -1,1 +1,65 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  color-scheme: light;
+  --paper: #f7f7f2;
+  --ink: #1c2927;
+  --muted: #73807b;
+  --line: #e2e6df;
+  --green: #13846e;
+  --green-dark: #0b6f5c;
+  --serif: 'Playfair Display', Georgia, serif;
+  font-family: 'Segoe UI', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; background: var(--paper); color: var(--ink); font-family: 'Segoe UI', sans-serif; }
+button, input, textarea { font: inherit; }
+h1, h2, p { margin-top: 0; }
+h1, h2 { color: var(--ink); font-family: var(--serif); }
+a { color: var(--green-dark); }
+.gallery-page { padding: clamp(38px, 7vw, 82px) 0 36px; }
+.page-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 32px; }
+.eyebrow { display: block; margin-bottom: 10px; color: var(--green); font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.page-heading h1, .form-card h1 { margin: 0; font-size: clamp(2.3rem, 5vw, 3.7rem); letter-spacing: -.045em; }
+.page-heading > p { max-width: 265px; margin: 0 0 4px; color: var(--muted); line-height: 1.6; }
+.search-row { display: flex; gap: 10px; max-width: 650px; margin-bottom: 16px; }
+.search-row .form-control { min-width: 0; min-height: 48px; border-color: var(--line); border-radius: 9px; background: white; }
+.search-row .btn { min-width: 94px; border-radius: 9px; }
+.gallery-meta { display: flex; justify-content: space-between; margin-bottom: 19px; color: var(--muted); font-size: .84rem; }
+.notice { color: var(--green-dark); font-size: .9rem; }
+.photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.photo-card { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: white; box-shadow: 0 8px 26px #1c29270a; }
+.photo-image { display: block; width: 100%; aspect-ratio: 1.48; object-fit: cover; background: #e4e9e4; }
+.photo-body { padding: 17px 18px 18px; }
+.photo-title-row { display: flex; align-items: start; justify-content: space-between; gap: 10px; }
+.photo-title-row h2 { margin: 0; font-size: 1.18rem; line-height: 1.32; }
+.rating { flex: none; color: #bb7c19; font-size: .84rem; font-weight: 700; }
+.photo-description { min-height: 20px; margin: 10px 0; color: var(--muted); font-size: .86rem; line-height: 1.5; }
+.tag-list { display: flex; flex-wrap: wrap; gap: 6px; min-height: 26px; margin: 12px 0 14px; }
+.tag { padding: 4px 9px; border-radius: 99px; background: #edf5f1; color: var(--green-dark); font-size: .73rem; }
+.rating-control { color: var(--muted); font-size: .75rem; }
+.photo-body .form-range { margin: 2px 0 10px; }
+.delete-button { display: block; width: 100%; }
+.pagination-row { display: flex; justify-content: center; align-items: center; gap: 22px; padding-top: 30px; color: var(--muted); font-size: .86rem; }
+.empty-state { padding: 78px 16px; text-align: center; color: var(--muted); }
+.empty-state > span { display: block; color: var(--green); font-size: 2rem; }
+.empty-state h2 { margin: 10px 0 6px; font-size: 1.65rem; }
+.empty-state p { margin: 0; }
+.form-page { display: grid; place-items: start center; padding: clamp(38px, 8vw, 86px) 0 30px; }
+.form-card { width: min(100%, 490px); padding: clamp(22px, 5vw, 38px); border: 1px solid var(--line); border-radius: 14px; background: white; box-shadow: 0 14px 40px #1c29270b; }
+.form-card h1 { margin-bottom: 27px; font-size: 2.35rem; }
+.form-card label { display: block; margin: 15px 0 7px; color: var(--ink); font-size: .84rem; font-weight: 600; }
+.form-card .form-control { min-height: 44px; border-color: var(--line); border-radius: 8px; }
+.form-card textarea.form-control { min-height: 90px; }
+.form-card .form-range { margin: 3px 0 9px; }
+.form-card .btn { width: 100%; margin-top: 12px; min-height: 46px; border-color: var(--green); border-radius: 8px; background: var(--green); }
+.form-card .btn:hover { background: var(--green-dark); }
+.optional { float: right; color: var(--muted); font-weight: 400; }
+.form-note { margin: 18px 0 0; color: var(--muted); text-align: center; font-size: .88rem; }
+.form-note a { font-weight: 600; }
+.alert { margin: 15px 0 0; font-size: .86rem; }
+@media (max-width: 850px) { .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .page-heading { display: block; } .page-heading > p { margin-top: 10px; } .photo-grid { grid-template-columns: 1fr; gap: 15px; } .photo-image { aspect-ratio: 1.65; } .pagination-row { gap: 12px; } .pagination-row .btn { padding-inline: 11px; } }

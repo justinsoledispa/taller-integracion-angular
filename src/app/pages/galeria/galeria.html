@@ -1,0 +1,40 @@
+<section class="gallery-page">
+  <div class="page-heading">
+    <div><span class="eyebrow">Recuerdos compartidos</span><h1>Galería</h1></div>
+    <p>Pequeños momentos, guardados para volver a ellos.</p>
+  </div>
+  <form class="search-row" (ngSubmit)="buscar()">
+    <label class="visually-hidden" for="busqueda">Buscar por título, descripción o fotógrafo</label>
+    <input id="busqueda" class="form-control" type="search" [ngModel]="busqueda()" (ngModelChange)="busqueda.set($event)" name="busqueda" placeholder="Busca una historia…" />
+    <button class="btn btn-dark" type="submit">Buscar</button>
+  </form>
+  <div class="gallery-meta"><span>{{ total() }} {{ total() === 1 ? 'foto' : 'fotos' }}</span>@if (total() > 0) {<span>Página {{ pagina() }} de {{ paginas() }}</span>}</div>
+  @if (aviso()) { <p class="notice" role="status">{{ aviso() }}</p> }
+  @if (error()) { <p class="alert alert-danger" role="alert">{{ error() }}</p> }
+  @if (cargando()) { <p class="empty-state">Cargando recuerdos…</p> }
+  @else if (fotos().length === 0) { <div class="empty-state"><span>✳</span><h2>Aún no hay fotos</h2><p>Prueba otra búsqueda o comparte la primera.</p></div> }
+  @else {
+    <div class="photo-grid">
+      @for (foto of fotos(); track foto.id) {
+        <article class="photo-card card">
+          <img class="photo-image" [src]="foto.ruta" [alt]="foto.titulo" loading="lazy" />
+          <div class="photo-body card-body">
+            <div class="photo-title-row"><h2>{{ foto.titulo }}</h2><span class="rating">★ {{ foto.calificacion | number:'1.1-1' }}</span></div>
+            @if (foto.descripcion) { <p class="photo-description">{{ foto.descripcion }}</p> }
+            <div class="tag-list">@for (etiqueta of foto.etiquetas; track etiqueta.id) { <span class="tag">{{ etiqueta.texto }}</span> }</div>
+            @if (auth.autenticado()) {
+              <label class="rating-control" [for]="'rating-' + foto.id">Ajustar calificación</label>
+              <input class="form-range" [id]="'rating-' + foto.id" type="range" min="0" max="5" step="0.1" [value]="foto.calificacion" (change)="actualizarCalificacion(foto, $event)" />
+              <button class="btn btn-sm btn-outline-danger delete-button" type="button" (click)="eliminar(foto)">Eliminar</button>
+            }
+          </div>
+        </article>
+      }
+    </div>
+    <nav class="pagination-row" aria-label="Paginación de la galería">
+      <button class="btn btn-outline-secondary" type="button" (click)="cambiarPagina(-1)" [disabled]="pagina() <= 1">← Anterior</button>
+      <span>{{ pagina() }} / {{ paginas() }}</span>
+      <button class="btn btn-outline-secondary" type="button" (click)="cambiarPagina(1)" [disabled]="pagina() >= paginas()">Siguiente →</button>
+    </nav>
+  }
+</section>
